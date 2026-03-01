@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BNCC — Event Management Dashboard</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- ===== OVERLAY: Focus Mode Background ===== -->
+  <div id="focusOverlay" class="focus-overlay"></div>
+
+  <!-- ===== TOAST NOTIFICATION ===== -->
+  <div id="toastContainer" class="toast-container"></div>
+
+  <!-- ===== MOBILE SIDEBAR OVERLAY ===== -->
+  <div id="sidebarOverlay" class="sidebar-overlay"></div>
+
+  <!-- ===== SIDEBAR ===== -->
+  <aside id="sidebar" class="sidebar">
+    <div class="sidebar-logo">
+      <img src="https://bncc.net/_next/image?url=%2Flogo%2Fbncc-white.png&w=256&q=75" alt="BNCC Logo" class="logo-text" />
+    </div>
+
+    <nav class="sidebar-nav">
+      <a href="#" class="nav-item active" data-section="dashboard">
+        <span class="nav-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+        </span>
+        <span>Dashboard</span>
+      </a>
+      <a href="#" class="nav-item" data-section="events">
+        <span class="nav-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 2v3M16 2v3M3 9h18M5 4h14a2 2 0 012 2v13a2 2 0 01-2 2H5a2 2 0 01-2-2V6a2 2 0 012-2z"/></svg>
+        </span>
+        <span>Events</span>
+      </a>
+      <a href="#" class="nav-item" data-section="tasks">
+        <span class="nav-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 12l2 2 4-4M5 3h14a2 2 0 012 2v14a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2z"/></svg>
+        </span>
+        <span>Tasks</span>
+      </a>
+      <a href="#" class="nav-item" data-section="schedule">
+        <span class="nav-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+        </span>
+        <span>Schedule</span>
+      </a>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="user-avatar">
+        <div class="avatar-ring">
+          <div class="avatar-inner">AK</div>
+        </div>
+        <div class="user-info">
+          <span class="user-name">Rafael Mikha</span>
+          <span class="user-role">Event Director</span>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ===== MAIN CONTENT ===== -->
+  <main id="mainContent" class="main-content">
+
+    <!-- ===== TOPBAR ===== -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <!-- Hamburger Menu (Mobile) -->
+        <button id="hamburger" class="hamburger" aria-label="Toggle menu">
+          <span class="ham-line ham-line--top"></span>
+          <span class="ham-line ham-line--mid"></span>
+          <span class="ham-line ham-line--bot"></span>
+        </button>
+        <!-- Greeting -->
+        <div class="greeting-block">
+          <p id="greetingText" class="greeting-text">Good Morning</p>
+          <h1 class="greeting-sub">Event Planner</h1>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <!-- Focus Mode Toggle -->
+        <button id="focusToggle" class="focus-toggle-btn" title="Focus Mode">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg>
+        </button>
+        <!-- Date display -->
+        <div class="date-display">
+          <span id="currentDate" class="date-text"></span>
+        </div>
+      </div>
+    </header>
+
+    <!-- ===== DASHBOARD SECTION ===== -->
+    <section id="sectionDashboard" class="section section--active">
+
+      <!-- STATS ROW -->
+      <div class="stats-grid reveal-section">
+        <div class="stat-card">
+          <div class="stat-icon stat-icon--blue">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 2v3M16 2v3M3 9h18M5 4h14a2 2 0 012 2v13a2 2 0 01-2 2H5a2 2 0 01-2-2V6a2 2 0 012-2z"/></svg>
+          </div>
+          <div class="stat-info">
+            <span class="stat-value" data-count="12">0</span>
+            <span class="stat-label">Total Events</span>
+          </div>
+          <div class="stat-badge stat-badge--up">+3 this week</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon stat-icon--emerald">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 12l2 2 4-4M5 3h14a2 2 0 012 2v14a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2z"/></svg>
+          </div>
+          <div class="stat-info">
+            <span class="stat-value" data-count="34">0</span>
+            <span class="stat-label">Tasks Done</span>
+          </div>
+          <div class="stat-badge stat-badge--up">+12 today</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon stat-icon--amber">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+          </div>
+          <div class="stat-info">
+            <span class="stat-value" data-count="5">0</span>
+            <span class="stat-label">Upcoming</span>
+          </div>
+          <div class="stat-badge stat-badge--neutral">Next: 2d</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon stat-icon--rose">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2M9 7a4 4 0 100 8 4 4 0 000-8zM23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
+          </div>
+          <div class="stat-info">
+            <span class="stat-value" data-count="8">0</span>
+            <span class="stat-label">Team Members</span>
+          </div>
+          <div class="stat-badge stat-badge--neutral">All active</div>
+        </div>
+      </div>
+
+      <!-- ENERGY INDICATOR + NEXT EVENT -->
+      <div class="mid-grid reveal-section">
+
+        <!-- Task Energy Indicator -->
+        <div class="energy-card">
+          <div class="energy-header">
+            <h2 class="card-title">Task Energy</h2>
+            <span class="energy-percent" id="energyPercent">68%</span>
+          </div>
+          <div class="energy-ring-container">
+            <div class="energy-ring" id="energyRing">
+              <svg class="ring-svg" viewBox="0 0 120 120">
+                <circle class="ring-bg" cx="60" cy="60" r="50" />
+                <circle class="ring-fill" id="ringFill" cx="60" cy="60" r="50" stroke-dasharray="314" stroke-dashoffset="100" />
+              </svg>
+              <div class="ring-center">
+                <span class="ring-value" id="ringValue">34</span>
+                <span class="ring-label">done</span>
+              </div>
+            </div>
+            <div class="pulse-rings" id="pulseRings">
+              <div class="pulse-ring pulse-ring--1"></div>
+              <div class="pulse-ring pulse-ring--2"></div>
+            </div>
+          </div>
+          <div class="energy-bar-row">
+            <span class="ebar-label">To Do</span>
+            <div class="ebar-track"><div class="ebar-fill" style="width:40%" data-color="rose"></div></div>
+            <span class="ebar-count">16</span>
+          </div>
+          <div class="energy-bar-row">
+            <span class="ebar-label">In Progress</span>
+            <div class="ebar-track"><div class="ebar-fill" style="width:25%" data-color="amber"></div></div>
+            <span class="ebar-count">10</span>
+          </div>
+          <div class="energy-bar-row">
+            <span class="ebar-label">Done</span>
+            <div class="ebar-track"><div class="ebar-fill" style="width:85%" data-color="emerald"></div></div>
+            <span class="ebar-count">34</span>
+          </div>
+        </div>
+
+        <!-- Countdown Card -->
+        <div class="countdown-card">
+          <div class="countdown-badge">NEXT EVENT</div>
+          <h3 class="countdown-event-name">BNCC TechDive 2026</h3>
+          <p class="countdown-desc">Annual product design conference featuring industry leaders and workshops.</p>
+          <div class="countdown-timer" id="countdownTimer">
+            <div class="ctime-block">
+              <span class="ctime-val" id="cd-days">02</span>
+              <span class="ctime-unit">Days</span>
+            </div>
+            <div class="ctime-sep">:</div>
+            <div class="ctime-block">
+              <span class="ctime-val" id="cd-hours">14</span>
+              <span class="ctime-unit">Hours</span>
+            </div>
+            <div class="ctime-sep">:</div>
+            <div class="ctime-block">
+              <span class="ctime-val" id="cd-mins">32</span>
+              <span class="ctime-unit">Mins</span>
+            </div>
+            <div class="ctime-sep">:</div>
+            <div class="ctime-block">
+              <span class="ctime-val" id="cd-secs">00</span>
+              <span class="ctime-unit">Secs</span>
+            </div>
+          </div>
+          <div class="countdown-meta">
+            <span class="cmeta-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M17.657 16.243A8 8 0 015.07 7.05M12 2a8 8 0 018 8c0 4.4-8 14-8 14S4 14.4 4 10a8 8 0 018-8z"/><circle cx="12" cy="10" r="2"/></svg>
+              Binus @ Malang
+            </span>
+            <span class="cmeta-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2M9 7a4 4 0 100 8 4 4 0 000-8z"/></svg>
+              320 attendees
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- QUICK EVENTS LIST -->
+      <div class="events-section reveal-section">
+        <div class="section-header">
+          <h2 class="card-title">Upcoming Events</h2>
+          <button class="btn-text" id="addEventBtn">+ Add Event</button>
+        </div>
+        <div class="events-grid" id="eventsGrid">
+          <!-- Events injected by JS -->
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ===== TASKS SECTION ===== -->
+    <section id="sectionTasks" class="section">
+      <div class="section-header reveal-section">
+        <div>
+          <h2 class="page-title">Task Board</h2>
+          <p class="page-sub">Drag tasks between columns to update status</p>
+        </div>
+        <button class="btn-primary" id="openAddTaskModal">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+          Add Task
+        </button>
+      </div>
+      <div class="kanban-board reveal-section" id="kanbanBoard">
+        <div class="kanban-col" data-col="todo">
+          <div class="kanban-col-header">
+            <span class="col-dot col-dot--todo"></span>
+            <h3 class="col-title">To Do</h3>
+            <span class="col-count" id="todoCount">0</span>
+          </div>
+          <div class="kanban-col-body" id="colTodo" data-col="todo">
+            <!-- Tasks injected by JS -->
+          </div>
+        </div>
+        <div class="kanban-col" data-col="inprogress">
+          <div class="kanban-col-header">
+            <span class="col-dot col-dot--inprogress"></span>
+            <h3 class="col-title">In Progress</h3>
+            <span class="col-count" id="inprogressCount">0</span>
+          </div>
+          <div class="kanban-col-body" id="colInprogress" data-col="inprogress">
+          </div>
+        </div>
+        <div class="kanban-col" data-col="done">
+          <div class="kanban-col-header">
+            <span class="col-dot col-dot--done"></span>
+            <h3 class="col-title">Done</h3>
+            <span class="col-count" id="doneCount">0</span>
+          </div>
+          <div class="kanban-col-body" id="colDone" data-col="done">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== SCHEDULE SECTION ===== -->
+    <section id="sectionSchedule" class="section">
+      <div class="section-header reveal-section">
+        <div>
+          <h2 class="page-title">Smart Timeline</h2>
+          <p class="page-sub">Visual flow of your scheduled events</p>
+        </div>
+      </div>
+      <div class="timeline-wrapper reveal-section">
+        <div class="timeline-track" id="timelineTrack">
+          <!-- Timeline items injected by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== EVENTS SECTION ===== -->
+    <section id="sectionEvents" class="section">
+      <div class="section-header reveal-section">
+        <div>
+          <h2 class="page-title">Event Information</h2>
+          <p class="page-sub">Expandable details for all managed events</p>
+        </div>
+        <button class="btn-primary" id="addEventDetailBtn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+          New Event
+        </button>
+      </div>
+      <div class="accordion-list reveal-section" id="accordionList">
+        <!-- Accordion items injected by JS -->
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===== ADD TASK MODAL ===== -->
+  <div id="taskModal" class="modal-backdrop">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 class="modal-title">New Task</h3>
+        <button class="modal-close" id="closeTaskModal">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label class="form-label">Task Title</label>
+          <input type="text" class="form-input" id="taskTitleInput" placeholder="e.g. Prepare keynote slides" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Event</label>
+          <select class="form-input" id="taskEventInput">
+            <option>Design Summit 2025</option>
+            <option>Product Launch Gala</option>
+            <option>Charity Run 2025</option>
+            <option>Tech Conference</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Priority</label>
+          <div class="priority-group">
+            <label class="priority-opt">
+              <input type="radio" name="priority" value="low" />
+              <span>Low</span>
+            </label>
+            <label class="priority-opt">
+              <input type="radio" name="priority" value="medium" checked />
+              <span>Medium</span>
+            </label>
+            <label class="priority-opt">
+              <input type="radio" name="priority" value="high" />
+              <span>High</span>
+            </label>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Column</label>
+          <select class="form-input" id="taskColInput">
+            <option value="todo">To Do</option>
+            <option value="inprogress">In Progress</option>
+            <option value="done">Done</option>
+          </select>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-secondary" id="cancelTaskModal">Cancel</button>
+        <button class="btn-primary" id="saveTaskBtn">Add Task</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
